@@ -1,24 +1,28 @@
+import os
 import streamlit as st
 import numpy as np
 import tensorflow as tf
-from sklearn.preprocessing import StandardScaler, LabelEncoder, OneHotEncoder
 import pandas as pd
 import pickle
 
-### Load the trained model
-model =tf.keras.models.load_model('model.h5')
+# Get the folder where app.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Load the trained model
-model = tf.keras.models.load_model('model.h5')
+# Load the trained model (cached so it doesn't reload on every slider change)
+@st.cache_resource
+def load_ann_model():
+    return tf.keras.models.load_model(os.path.join(BASE_DIR, 'model.h5'))
 
-# Load the encoders and scaler
-with open('LabelEncoder_Gender.pkl', 'rb') as file:
+model = load_ann_model()
+
+# Load the encoders and scaler (exact casing matters on Linux/Streamlit Cloud)
+with open(os.path.join(BASE_DIR, 'LabelEncoder_Gender.pkl'), 'rb') as file:
     label_encoder_gender = pickle.load(file)
 
-with open('OneHotEncoder_Geography.pkl', 'rb') as file:
+with open(os.path.join(BASE_DIR, 'OneHotEncoder_Geography.pkl'), 'rb') as file:
     onehot_encoder_geo = pickle.load(file)
 
-with open('scaler.pkl', 'rb') as file:
+with open(os.path.join(BASE_DIR, 'scaler.pkl'), 'rb') as file:
     scaler = pickle.load(file)
 
 
