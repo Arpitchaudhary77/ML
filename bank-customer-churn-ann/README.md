@@ -56,6 +56,3 @@ bank-customer-churn-ann/
 
 ## Tech Stack
 Python, TensorFlow/Keras, Scikit-learn, Pandas, NumPy, TensorBoard, Streamlit
-
-## Acknowledgment
-Built as a guided implementation while following the *Complete Generative AI Course* on Udemy.
